@@ -1,0 +1,11 @@
+{% contextblock %}{# Has to be first to be rendered first #}{% endcontextblock %}
+
+{% load static %}
+
+{% block included_js_data %}
+    {% for js in js_data %}
+        {% block included_js_data_entry %}
+            <script src="{% static js %}" type="text/javascript"></script>
+        {% endblock included_js_data_entry %}
+    {% endfor %}
+{% endblock included_js_data %}

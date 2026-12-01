@@ -1,0 +1,13 @@
+.git
+.idea
+.gitignore
+.gitmodules
+.dockerignore
+docker-compose.yml
+**/*.pyc
+**/__pycache__
+**/*.swp
+**/*.sublime-*
+**/*.log
+**/*.rrd
+static/

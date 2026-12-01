@@ -1,0 +1,7 @@
+{% contextblock %}{# Has to be first to be rendered first #}{% endcontextblock %}
+
+{% load i18n %}
+
+{% block included_footer %}
+    <p class="poweredby">{% blocktrans with nodewatcher='<a href="http://nodewatcher.net"><i>nodewatcher</i></a>' wlanslovenija='<a href="https://wlan-si.net/"><i>wlan slovenija</i></a>' %}Powered by {{ nodewatcher }}, a project of {{ wlanslovenija}} open wireless network.{% endblocktrans %}</p>
+{% endblock included_footer %}

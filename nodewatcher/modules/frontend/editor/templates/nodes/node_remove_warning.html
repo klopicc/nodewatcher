@@ -1,0 +1,7 @@
+{% load i18n theme_tags %}
+
+{% block included_node_remove_warning %}
+    {% url "DisplayComponent:node" node.pk as node_url %}
+    <p>{% blocktrans %} Permanently remove node <a href="{{ node_url }}">{{ node_name }}</a>{% endblocktrans %}?</p>
+    {% theme_alert _("Warning: This action is irreversible.") type="warning" dismissable=False %}
+{% endblock included_node_remove_warning %}

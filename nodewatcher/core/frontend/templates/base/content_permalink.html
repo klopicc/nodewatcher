@@ -1,0 +1,9 @@
+{% contextblock %}{# Has to be first to be rendered first #}{% endcontextblock %}
+
+{% load i18n theme_tags %}
+
+{% block included_content_permalink %}
+    {% if permalink %}
+        <a class="btn btn-default permalink" href="{{ permalink }}" title="{% trans "Permalink" %}">{% theme_icon "link" %}</a>
+    {% endif %}
+{% endblock included_content_permalink %}

@@ -1,0 +1,6 @@
+{% load i18n theme_tags %}
+
+{% block included_node_reset_warning %}
+    <p>{% trans "Reset the node to the initial state?" %}</p>
+    {% theme_alert _("Warning: This action is irreversible.") type="warning" dismissable=False %}
+{% endblock included_node_reset_warning %}

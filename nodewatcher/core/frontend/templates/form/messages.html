@@ -1,0 +1,4 @@
+{% load theme_tags %}
+{% for message in messages %}
+	{% theme_alert message|safe type=message.tags %}
+{% endfor %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% contextblock %}
+    {% load i18n %}
+
+    {% trans "Logout" as title %}
+{% endcontextblock %}
+
+{% block content %}
+    <p>{% blocktrans %}You have successfully logged out.{% endblocktrans %}</p>
+{% endblock %}

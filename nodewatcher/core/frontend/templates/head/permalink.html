@@ -1,0 +1,7 @@
+{% contextblock %}{# Has to be first to be rendered first #}{% endcontextblock %}
+
+{% block included_permalink %}
+    {% if permalink %}
+        <link rel="bookmark" href="{{ permalink }}" />
+    {% endif %}
+{% endblock included_permalink %}

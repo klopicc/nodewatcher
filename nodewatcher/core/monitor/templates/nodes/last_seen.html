@@ -1,0 +1,5 @@
+{% load i18n %}
+<div class="row snippet node-last-seen">
+<div class="col-md-2 key">{% trans "Last seen" %}</div>
+<div class="col-md-10 value">{{ node_last_seen|default:_("unknown") }}</div>
+</div>

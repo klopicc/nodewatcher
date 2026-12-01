@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% contextblock %}
+    {% load i18n sekizai_tags %}
+
+    {% addtoblock "extrahead" %}<meta name="robots" content="NONE,NOARCHIVE" />{% endaddtoblock %}
+    {% trans "404 Not Found" as title %}
+{% endcontextblock %}
+
+{% block content %}
+    <div class="error">
+        <p>{% trans "The page you requested cannot be found." %}</p>
+    </div>
+{% endblock %}

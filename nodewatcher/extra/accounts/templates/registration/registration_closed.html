@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% contextblock %}
+    {% load i18n %}
+
+    {% trans "Registration" as title %}
+{% endcontextblock %}
+
+{% block content %}
+    <p>{% blocktrans %}Registration is currently closed. Please try later. Sorry for any inconvenience.{% endblocktrans %}</p>
+{% endblock %}

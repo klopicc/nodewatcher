@@ -1,0 +1,9 @@
+{% contextblock %}{# Has to be first to be rendered first #}{% endcontextblock %}
+
+{% load html_tags %}
+
+{% block included_content_heading %}
+    {% if heading %}
+        {% heading 1 heading %}
+    {% endif %}
+{% endblock included_content_heading %}

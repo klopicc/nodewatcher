@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load i18n sekizai_tags html_tags %}
+
+{% block extrahead %}
+    {{ block.super }}
+    {% add_data "js_data" "frontend/js/jquery.cookie.js" %}
+    {% add_data "js_data" "frontend/js/csrf.js" %}
+    {% add_data "js_data" "frontend/js/registry.js" %}
+{% endblock %}
+
+{% block title %}{% blocktrans %}Edit Node {{ node_name }}{% endblocktrans %}{% endblock %}
+
+{% block heading %}
+    {% url "DisplayComponent:node" node.pk as node_url %}
+    {% blocktrans %}Edit Node <a href="{{ node_url }}">{{ node_name }}</a>{% endblocktrans %}
+{% endblock %}
+
+{% block content_before %}
+    {% block node_menu_wrapper %}
+        <section class="menu node-menu">
+            {% block node_menu %}
+                {% include "nodes/node_menu.html" %}
+            {% endblock node_menu %}
+        </section>
+    {% endblock node_menu_wrapper %}
+    {{ block.super }}
+{% endblock content_before %}
+
+{% block content %}
+    <form class="form-horizontal registry" method="post" action="{% url "EditorComponent:edit" node.pk %}">
+        {% csrf_token %}
+
+        <div id="registry_forms">
+            {% include "registry/forms.html" %}
+        </div>
+    </form>
+{% endblock %}

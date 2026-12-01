@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Add Public Key" %}{% endblock %}
+
+{% block content %}
+    {% block public_key_create_form_wrapper %}
+        {% with form_submit=_("Add") %}
+            {% include "form.html" %}
+        {% endwith %}
+    {% endblock public_key_create_form_wrapper %}
+{% endblock %}

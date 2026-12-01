@@ -1,0 +1,129 @@
+
+@media (max-width: $screen-xs-max) {
+    .form-narrow, .form-wide {
+        margin-right: 0;
+        margin-left: 0;
+    }
+}
+
+@media (min-width: $screen-sm-min) and (max-width: $screen-sm-max) {
+    .form-narrow {
+        margin-right: $screen-lg-min / 8;
+        margin-left: $screen-lg-min / 8;
+    }
+
+    .form-wide {
+        margin-right: 0;
+        margin-left: 0;
+    }
+}
+
+@media (min-width: $screen-md-min) and (max-width: $screen-md-max) {
+    .form-narrow {
+        margin-right: $screen-lg-min / 6;
+        margin-left: $screen-lg-min / 6;
+    }
+
+    .form-wide {
+        margin-right: $screen-lg-min / 15;
+        margin-left: $screen-lg-min / 15;
+    }
+}
+
+@media (min-width: $screen-lg-min) {
+    .form-narrow {
+        margin-right: $screen-lg-min / 4;
+        margin-left: $screen-lg-min / 4;
+    }
+
+    .form-wide {
+        margin-right: $screen-lg-min / 10;
+        margin-left: $screen-lg-min / 10;
+    }
+}
+
+.reset-form,
+.login-form {
+    margin-bottom: 20px;
+    margin-top: 30px;
+}
+
+form .btn-row {
+    margin: 20px 0;
+}
+
+form .btn-row:after {
+    content: '';
+    display: block;
+    clear: both;
+}
+
+form .btn-row button {
+    float: right;
+    margin-left: 5px;
+}
+
+textarea.form-control {
+    resize: vertical;
+}
+
+.registry-item {
+
+
+    .panel-heading {
+
+        button.close {
+            font-size: 200%;
+        }
+
+        .form-group {
+            width: auto;
+            margin: 0;
+            display: inline-block;
+            label {
+                display: none;
+            }
+
+            select {
+                width: auto;
+                display: inline-block;
+            }
+        }
+
+        min-height: 54px;
+    }
+
+    .leaflet-container {
+        width: 100%;
+        height: 350px;
+    }
+}
+
+.registry-validation-errors {
+    width: 100%;
+}
+
+.registry-validation-errors.affix {
+    width: 100%;
+    top: 10px;
+    opacity: 0.9;
+    z-index: 2000;
+}
+
+#registry-navbar.affix {
+    top: 10px;
+}
+
+.registry-simple-mode-toggle {
+    padding-left: 15px;
+
+    .toggle-label {
+        font-weight: bold;
+    }
+
+    .vertical-align {
+        vertical-align: middle;
+        display: inline-block;
+        float: none;
+    }
+}

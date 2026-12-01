@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load i18n sekizai_tags html_tags url_tags %}
+
+{% block extrahead %}
+    {{ block.super }}
+    {% add_data "css_data" "datatables/css/style.css" %}
+    {% add_data "js_data" "datastream/underscore/underscore.js" %}
+    {% add_data "js_data" "datastream/moment/moment.js" %}
+    {% add_data "js_data" "datatables/js/jquery.dataTables.js" %}
+    {% add_data "js_data" "datatables/js/jquery.dataTables.bootstrap.js" %}
+    {% add_data "js_data" "datatables/js/jquery.dataTables.fixedHeader.js" %}
+    {% add_data "js_data" "api/js/base.js" %}
+    {% add_data "js_data" "api/js/registry.js" %}
+    {% add_data "js_data" "events/list/js/code.js" %}
+{% endblock %}
+
+{% block title %}{% trans "Events" %}{% endblock %}
+
+{% block altlinks %}
+    {% url "apiv3:serializednodeevent-list" as api_url %}
+    {% with api_url as url %}
+    {% include "formats.html" %}
+    {% endwith %}
+{% endblock altlinks %}
+
+{% block content %}
+    <table class="table table-striped events-list" data-source="{% url "apiv3:serializednodeevent-list" %}" data-node-url-template="{% urltemplate "DisplayComponent:node" %}" width="100%">
+        <thead>
+            <tr>
+                <th>{% trans "Timestamp" %}</th>
+                <th>{% trans "Related nodes" %}</th>
+                <th>{% trans "Description" %}</th>
+            </tr>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+{% endblock %}

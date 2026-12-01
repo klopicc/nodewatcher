@@ -1,0 +1,74 @@
+{% extends "plain.html" %}
+{% load sekizai_tags nw_context_tags %}
+
+{% contextblock %}
+    {% add_data "css_data" "bootstrap/css/bootstrap.css" %}
+    {% add_data "js_data" "datastream/underscore/underscore.js" %}
+    {% add_data "css_data" "frontend/css/style.css" %}
+    {# icons.css removed: dead reference, no such file in frontend/static/frontend/css/
+       (source has only .scss). Was causing 404 on every page (Sara DQ-086 diag 14.09). #}
+    {% add_data "js_data" "frontend/js/code.js" %}
+
+    {% add_data "js_data" "bootstrap/js/bootstrap.js" %}
+
+{% endcontextblock %}
+
+{% block header %}
+    {% block accounts_menu_wrapper %}
+        <section class="menu accounts-menu {% block accounts_menu_classes %}{% endblock accounts_menu_classes %}">
+            {% block accounts_menu %}
+                {% include "base/accounts_menu.html" %}
+            {% endblock accounts_menu %}
+        </section>
+    {% endblock accounts_menu_wrapper %}
+    {{ block.super }}
+    {% block main_menu_wrapper %}
+        <section class="menu main-menu {% block main_menu_classes %}{% endblock main_menu_classes %}">
+            {% block main_menu %}
+                {% include "base/main_menu.html" %}
+            {% endblock main_menu %}
+        </section>
+    {% endblock main_menu_wrapper %}
+{% endblock header %}
+
+{% block content_wrapper %}
+    {% block messages_wrapper %}
+        {% if messages %}
+            <section class="messages {% block messages_classes %}{% endblock messages_classes %}">
+                {% block messages %}
+                    {% include "base/messages.html" %}
+                {% endblock messages %}
+            </section>
+        {% endif %}
+    {% endblock messages_wrapper %}
+    {{ block.super }}
+{% endblock content_wrapper %}
+
+{% block content_before %}
+    {% block content_permalink %}
+        {% include "base/content_permalink.html" %}
+    {% endblock content_permalink %}
+    {% block heading %}
+        {% if heading %}
+            {% include "base/content_heading.html" %}
+        {% elif title %}
+            {% with heading=title %}
+                {% include "base/content_heading.html" %}
+            {% endwith %}
+        {% else %}
+            {% with heading="" %}
+                {% include "base/content_heading.html" %}
+            {% endwith %}
+        {% endif %}
+    {% endblock %}
+    {{ block.super }}
+{% endblock content_before %}
+
+{% block footer %}
+    {% block altlinks_wrapper %}
+        <section class="altlinks {% block altlinks_classes %}{% endblock altlinks_classes %}">
+            {% block altlinks %}{% endblock altlinks %}
+        </section>
+    {% endblock altlinks_wrapper %}
+    {{ block.super }}
+{% endblock footer %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load i18n sekizai_tags html_tags url_tags partial_tags %}
+
+{% block extrahead %}
+    {{ block.super }}
+    {% add_data "js_data" "datastream/moment/moment.js" %}
+    {% add_data "js_data" "topology/js/d3.v3.min.js" %}
+    {% add_data "js_data" "topology/js/api.js" %}
+    {% add_data "js_data" "topology/js/code.js" %}
+    {% add_data "css_data" "topology/css/style.css" %}
+{% endblock %}
+
+{% block content %}
+    <div id="topology"></div>
+
+    {% get_partial "network_topology_partial" as network_topology_partial %}
+
+    {% with partial=network_topology_partial %}
+        {% include "base/partial.html" %}
+    {% endwith %}
+{% endblock %}

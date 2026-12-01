@@ -1,0 +1,15 @@
+{% contextblock %}{# Has to be first to be rendered first #}{% endcontextblock %}
+
+{% load forloop_tags theme_tags %}
+
+
+{% spaceless %}
+        {% block included_messages %}
+            {% for message in messages %}
+                {% block included_messages_entry %}
+                {% theme_alert message type=message.tags %}
+                {% endblock included_messages_entry %}
+            {% endfor %}
+        {% endblock included_messages %}
+{% endspaceless %}
+

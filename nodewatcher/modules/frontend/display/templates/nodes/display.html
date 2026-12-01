@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load i18n html_tags %}
+
+{% block title %}{% blocktrans %}Node {{ node_name }}{% endblocktrans %}{% endblock %}
+
+{% block extrahead %}
+    {{ block.super }}
+    {% url "DisplayComponent:node" node.pk as permalink %}
+{% endblock %}
+
+{% block altlinks %}
+    {% url "api:api_dispatch_detail" "v1" "node" node.pk as api_url %}
+    {% with api_url as url %}
+    {% include "formats.html" %}
+    {% endwith %}
+{% endblock altlinks %}
+
+{% block content_before %}
+    {% block node_menu_wrapper %}
+        <section class="menu node-menu">
+            {% block node_menu %}
+                {% include "nodes/node_menu.html" %}
+            {% endblock node_menu %}
+        </section>
+    {% endblock node_menu_wrapper %}
+    {{ block.super }}
+{% endblock content_before %}
+
+{% block content %}
+    <section class="node">
+    {% block display_partial_wrapper %}
+        {% include "nodes/display_partial.html" %}
+    {% endblock display_partial_wrapper %}
+    </section>
+{% endblock content %}
