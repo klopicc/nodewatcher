@@ -34,7 +34,7 @@ settings_dir = os.path.abspath(os.path.dirname(__file__))
 _ = lambda s: s
 
 # SECURITY: Load DEBUG from environment variable, default to False in production
-DEBUG = os.environ.get('DJANGO_DEBUG', 'True').lower() in ('true', '1', 'yes')
+DEBUG = os.environ.get('DJANGO_DEBUG', 'False').lower() in ('true', '1', 'yes')
 URL_RESOLVERS_DEBUG = True # Active only when DEBUG is True.
 
 # Default primary key field type for models that don't specify one
@@ -862,5 +862,5 @@ CACHES = {
 # =============================================================================
 # TELEGRAM NOTIFICATIONS
 # =============================================================================
-TELEGRAM_BOT_TOKEN = os.environ.get('TELEGRAM_BOT_TOKEN', 'REMOVED_TOKEN')
-TELEGRAM_CHAT_ID = os.environ.get('TELEGRAM_CHAT_ID', 'REMOVED_CHAT_ID')  # Set your chat ID
+TELEGRAM_BOT_TOKEN = os.environ.get('TELEGRAM_BOT_TOKEN', '')  # tajna samo iz okoline
+TELEGRAM_CHAT_ID = os.environ.get('TELEGRAM_CHAT_ID', '')
